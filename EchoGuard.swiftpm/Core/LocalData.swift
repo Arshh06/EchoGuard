@@ -31,15 +31,16 @@ final class LocalData: ObservableObject {
     @Published private(set) var records: [LearningRecord] = []
     @Published private(set) var error: String?
     private let url: URL
+    private var loadFailed = false
 
-    init() {
-        let support = URL.applicationSupportDirectory.appending(path: "EchoGuard", directoryHint: .isDirectory)
-        url = support.appending(path: "learning.json")
+    init(url: URL = URL.applicationSupportDirectory.appending(path: "EchoGuard/learning.json")) {
+        self.url = url
         do {
             records = try JSONDecoder().decode([LearningRecord].self, from: Data(contentsOf: url))
         } catch let error as CocoaError where error.code == .fileReadNoSuchFile {
             records = []
         } catch {
+            loadFailed = true
             self.error = "Learning progress could not be read. Unlock the device and reopen the app."
         }
     }
@@ -47,7 +48,7 @@ final class LocalData: ObservableObject {
     var xp: Int { records.reduce(0) { $0 + $1.xp } }
 
     func record(id: String, title: String, xp: Int, score: Int) {
-        guard error == nil, !records.contains(where: { $0.id == id }) else { return }
+        guard !loadFailed, !records.contains(where: { $0.id == id }) else { return }
         save(records + [LearningRecord(id: id, title: title, xp: xp, score: score, date: .now)])
     }
 
@@ -58,6 +59,7 @@ final class LocalData: ObservableObject {
             try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
             try JSONEncoder().encode(updated).write(to: url, options: .atomic)
             records = updated
+            loadFailed = false
             error = nil
         } catch {
             self.error = "Learning progress could not be saved."

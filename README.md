@@ -2,6 +2,6 @@
 
 Stay Alert. Stay Safer.
 
-EchoGuard is an offline-first digital safety companion for iPhone and iPad. The current milestone includes the SwiftUI shell and EchoScan, which imports and reviews user-provided text and assesses it for observable scam indicators. See [EchoScan implementation](Docs/ECHOSCAN.md).
+EchoGuard is an offline-first digital safety companion for iPhone and iPad. Scan and review suspicious communications with EchoScan, practise decisions with EchoSIM, follow incident checklists with EchoAid, inspect QR payloads with EchoAR, and track completed lessons and training locally.
 
-The source lives in `EchoGuard.swiftpm`. Follow [Mac setup](Docs/MAC_SETUP.md) to integrate it into an Apple-generated App Playground. See [build validation](Docs/BUILD_VALIDATION.md) and the [roadmap](Docs/ROADMAP.md) for the remaining work.
+The source and bundled lessons and scenarios live in `EchoGuard.swiftpm`. Follow [Mac setup](Docs/MAC_SETUP.md) to reference the source from an existing iOS validation project and integrate an Apple-generated App Playground. See [Build validation](Docs/BUILD_VALIDATION.md), [Known issues](Docs/KNOWN_ISSUES.md) and [Model evaluation](Docs/MODEL_EVALUATION.md) for verification status and outstanding work.

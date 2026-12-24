@@ -17,7 +17,7 @@ struct DataAndVoiceSettings: View {
     var body: some View {
         CyberPage {
             SectionHeader(title: "Training audio")
-            Toggle("Voice feedback and call alert", isOn: $voiceFeedback)
+            Toggle("Training audio", isOn: $voiceFeedback)
             voicePicker("Caller voice", selection: $callerVoice)
             voicePicker("Echo Assistant voice", selection: $assistantVoice)
             Slider(value: $speechRate, in: 0.35...0.58, step: 0.01) { Text("Speech rate") }

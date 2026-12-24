@@ -1,572 +1,612 @@
 [
-  {
-    "id": "bank",
-    "title": "Fake bank representative",
-    "difficulty": "Introductory",
-    "mode": "call",
-    "caller": "Bank security",
-    "lesson": "accounts",
-    "advice": "Call the bank through its official app or the number on your card.",
-    "nodes": [
-      {
-        "id": "start",
-        "line": "Someone claiming to be from your bank says your account needs immediate attention.",
-        "choices": [
-          {
-            "label": "Verify independently",
-            "next": "safe",
-            "feedback": "Call the bank through its official app or the number on your card.",
-            "safe": true
-          },
-          {
-            "label": "Ask them to explain",
-            "next": "pressure",
-            "feedback": "An explanation from the same sender does not independently verify their identity.",
-            "safe": false
-          }
-        ]
-      },
-      {
-        "id": "pressure",
-        "line": "They insist an independent callback would take too long.",
-        "choices": [
-          {
-            "label": "End contact and verify",
-            "next": "safe",
-            "feedback": "Call the bank through its official app or the number on your card.",
-            "safe": true
-          },
-          {
-            "label": "Continue on their terms",
-            "next": "risk",
-            "feedback": "Continuing under pressure can expose your money, account or device.",
-            "safe": false
-          }
-        ]
-      },
-      {
-        "id": "safe",
-        "line": "You ended the interaction and chose a trusted channel.",
-        "choices": []
-      },
-      {
-        "id": "risk",
-        "line": "You continued without verifying the request. Pause and consider the protective step below.",
-        "choices": []
-      }
-    ]
-  },
-  {
-    "id": "otp",
-    "title": "OTP theft",
-    "difficulty": "Introductory",
-    "mode": "chat",
-    "caller": "Account help desk",
-    "lesson": "passwords",
-    "advice": "Keep the code private and check your sign-in activity through the official service.",
-    "nodes": [
-      {
-        "id": "start",
-        "line": "A message asks you to share a one-time code to stop an unexpected sign-in.",
-        "choices": [
-          {
-            "label": "Verify independently",
-            "next": "safe",
-            "feedback": "Keep the code private and check your sign-in activity through the official service.",
-            "safe": true
-          },
-          {
-            "label": "Ask them to explain",
-            "next": "pressure",
-            "feedback": "An explanation from the same sender does not independently verify their identity.",
-            "safe": false
-          }
-        ]
-      },
-      {
-        "id": "pressure",
-        "line": "A second message claims the code is harmless because it expires soon.",
-        "choices": [
-          {
-            "label": "End contact and verify",
-            "next": "safe",
-            "feedback": "Keep the code private and check your sign-in activity through the official service.",
-            "safe": true
-          },
-          {
-            "label": "Continue on their terms",
-            "next": "risk",
-            "feedback": "Continuing under pressure can expose your money, account or device.",
-            "safe": false
-          }
-        ]
-      },
-      {
-        "id": "safe",
-        "line": "You ended the interaction and chose a trusted channel.",
-        "choices": []
-      },
-      {
-        "id": "risk",
-        "line": "You continued without verifying the request. Pause and consider the protective step below.",
-        "choices": []
-      }
-    ]
-  },
-  {
-    "id": "job",
-    "title": "Fake job offer",
-    "difficulty": "Introductory",
-    "mode": "chat",
-    "caller": "Recruitment desk",
-    "lesson": "jobs",
-    "advice": "Confirm the vacancy through the employer’s official careers page and avoid advance fees.",
-    "nodes": [
-      {
-        "id": "start",
-        "line": "A recruiter offers unusually high pay with no interview and mentions an onboarding fee.",
-        "choices": [
-          {
-            "label": "Verify independently",
-            "next": "safe",
-            "feedback": "Confirm the vacancy through the employer’s official careers page and avoid advance fees.",
-            "safe": true
-          },
-          {
-            "label": "Ask them to explain",
-            "next": "pressure",
-            "feedback": "An explanation from the same sender does not independently verify their identity.",
-            "safe": false
-          }
-        ]
-      },
-      {
-        "id": "pressure",
-        "line": "They say the offer will expire before you can verify it.",
-        "choices": [
-          {
-            "label": "End contact and verify",
-            "next": "safe",
-            "feedback": "Confirm the vacancy through the employer’s official careers page and avoid advance fees.",
-            "safe": true
-          },
-          {
-            "label": "Continue on their terms",
-            "next": "risk",
-            "feedback": "Continuing under pressure can expose your money, account or device.",
-            "safe": false
-          }
-        ]
-      },
-      {
-        "id": "safe",
-        "line": "You ended the interaction and chose a trusted channel.",
-        "choices": []
-      },
-      {
-        "id": "risk",
-        "line": "You continued without verifying the request. Pause and consider the protective step below.",
-        "choices": []
-      }
-    ]
-  },
-  {
-    "id": "delivery",
-    "title": "Delivery phishing",
-    "difficulty": "Introductory",
-    "mode": "chat",
-    "caller": "Parcel desk",
-    "lesson": "phishing",
-    "advice": "Use order details you already have to check the delivery independently.",
-    "nodes": [
-      {
-        "id": "start",
-        "line": "A message claims a parcel is held until you pay a small redelivery fee.",
-        "choices": [
-          {
-            "label": "Verify independently",
-            "next": "safe",
-            "feedback": "Use order details you already have to check the delivery independently.",
-            "safe": true
-          },
-          {
-            "label": "Ask them to explain",
-            "next": "pressure",
-            "feedback": "An explanation from the same sender does not independently verify their identity.",
-            "safe": false
-          }
-        ]
-      },
-      {
-        "id": "pressure",
-        "line": "They cannot provide an order reference you recognise.",
-        "choices": [
-          {
-            "label": "End contact and verify",
-            "next": "safe",
-            "feedback": "Use order details you already have to check the delivery independently.",
-            "safe": true
-          },
-          {
-            "label": "Continue on their terms",
-            "next": "risk",
-            "feedback": "Continuing under pressure can expose your money, account or device.",
-            "safe": false
-          }
-        ]
-      },
-      {
-        "id": "safe",
-        "line": "You ended the interaction and chose a trusted channel.",
-        "choices": []
-      },
-      {
-        "id": "risk",
-        "line": "You continued without verifying the request. Pause and consider the protective step below.",
-        "choices": []
-      }
-    ]
-  },
-  {
-    "id": "qr",
-    "title": "QR payment fraud",
-    "difficulty": "Intermediate",
-    "mode": "chat",
-    "caller": "Marketplace buyer",
-    "lesson": "qr",
-    "advice": "Check whether your app is sending or receiving money before approving anything.",
-    "nodes": [
-      {
-        "id": "start",
-        "line": "A buyer says you must scan a payment QR code to receive money.",
-        "choices": [
-          {
-            "label": "Verify independently",
-            "next": "safe",
-            "feedback": "Check whether your app is sending or receiving money before approving anything.",
-            "safe": true
-          },
-          {
-            "label": "Ask them to explain",
-            "next": "pressure",
-            "feedback": "An explanation from the same sender does not independently verify their identity.",
-            "safe": false
-          }
-        ]
-      },
-      {
-        "id": "pressure",
-        "line": "The payment screen shows a debit from your account.",
-        "choices": [
-          {
-            "label": "End contact and verify",
-            "next": "safe",
-            "feedback": "Check whether your app is sending or receiving money before approving anything.",
-            "safe": true
-          },
-          {
-            "label": "Continue on their terms",
-            "next": "risk",
-            "feedback": "Continuing under pressure can expose your money, account or device.",
-            "safe": false
-          }
-        ]
-      },
-      {
-        "id": "safe",
-        "line": "You ended the interaction and chose a trusted channel.",
-        "choices": []
-      },
-      {
-        "id": "risk",
-        "line": "You continued without verifying the request. Pause and consider the protective step below.",
-        "choices": []
-      }
-    ]
-  },
-  {
-    "id": "arrest",
-    "title": "Digital arrest impersonation",
-    "difficulty": "Advanced",
-    "mode": "call",
-    "caller": "Investigation desk",
-    "lesson": "social",
-    "advice": "End the call and verify the claim through official channels. Tell a trusted person.",
-    "nodes": [
-      {
-        "id": "start",
-        "line": "A caller claims you are under investigation and must remain on the line.",
-        "choices": [
-          {
-            "label": "Verify independently",
-            "next": "safe",
-            "feedback": "End the call and verify the claim through official channels. Tell a trusted person.",
-            "safe": true
-          },
-          {
-            "label": "Ask them to explain",
-            "next": "pressure",
-            "feedback": "An explanation from the same sender does not independently verify their identity.",
-            "safe": false
-          }
-        ]
-      },
-      {
-        "id": "pressure",
-        "line": "They insist you keep the conversation secret and refuse a callback.",
-        "choices": [
-          {
-            "label": "End contact and verify",
-            "next": "safe",
-            "feedback": "End the call and verify the claim through official channels. Tell a trusted person.",
-            "safe": true
-          },
-          {
-            "label": "Continue on their terms",
-            "next": "risk",
-            "feedback": "Continuing under pressure can expose your money, account or device.",
-            "safe": false
-          }
-        ]
-      },
-      {
-        "id": "safe",
-        "line": "You ended the interaction and chose a trusted channel.",
-        "choices": []
-      },
-      {
-        "id": "risk",
-        "line": "You continued without verifying the request. Pause and consider the protective step below.",
-        "choices": []
-      }
-    ]
-  },
-  {
-    "id": "support",
-    "title": "Fake technical support",
-    "difficulty": "Intermediate",
-    "mode": "call",
-    "caller": "Technical support",
-    "lesson": "accounts",
-    "advice": "Refuse remote access and contact support using a number you find independently.",
-    "nodes": [
-      {
-        "id": "start",
-        "line": "A caller claims your computer is infected and asks for remote access.",
-        "choices": [
-          {
-            "label": "Verify independently",
-            "next": "safe",
-            "feedback": "Refuse remote access and contact support using a number you find independently.",
-            "safe": true
-          },
-          {
-            "label": "Ask them to explain",
-            "next": "pressure",
-            "feedback": "An explanation from the same sender does not independently verify their identity.",
-            "safe": false
-          }
-        ]
-      },
-      {
-        "id": "pressure",
-        "line": "They argue that only they can fix the device.",
-        "choices": [
-          {
-            "label": "End contact and verify",
-            "next": "safe",
-            "feedback": "Refuse remote access and contact support using a number you find independently.",
-            "safe": true
-          },
-          {
-            "label": "Continue on their terms",
-            "next": "risk",
-            "feedback": "Continuing under pressure can expose your money, account or device.",
-            "safe": false
-          }
-        ]
-      },
-      {
-        "id": "safe",
-        "line": "You ended the interaction and chose a trusted channel.",
-        "choices": []
-      },
-      {
-        "id": "risk",
-        "line": "You continued without verifying the request. Pause and consider the protective step below.",
-        "choices": []
-      }
-    ]
-  },
-  {
-    "id": "investment",
-    "title": "Investment fraud",
-    "difficulty": "Advanced",
-    "mode": "chat",
-    "caller": "Investment adviser",
-    "lesson": "finance",
-    "advice": "Verify the adviser independently and be wary of guaranteed returns.",
-    "nodes": [
-      {
-        "id": "start",
-        "line": "Someone promises guaranteed returns and pressures you to act today.",
-        "choices": [
-          {
-            "label": "Verify independently",
-            "next": "safe",
-            "feedback": "Verify the adviser independently and be wary of guaranteed returns.",
-            "safe": true
-          },
-          {
-            "label": "Ask them to explain",
-            "next": "pressure",
-            "feedback": "An explanation from the same sender does not independently verify their identity.",
-            "safe": false
-          }
-        ]
-      },
-      {
-        "id": "pressure",
-        "line": "They discourage you from seeking advice or checking their credentials.",
-        "choices": [
-          {
-            "label": "End contact and verify",
-            "next": "safe",
-            "feedback": "Verify the adviser independently and be wary of guaranteed returns.",
-            "safe": true
-          },
-          {
-            "label": "Continue on their terms",
-            "next": "risk",
-            "feedback": "Continuing under pressure can expose your money, account or device.",
-            "safe": false
-          }
-        ]
-      },
-      {
-        "id": "safe",
-        "line": "You ended the interaction and chose a trusted channel.",
-        "choices": []
-      },
-      {
-        "id": "risk",
-        "line": "You continued without verifying the request. Pause and consider the protective step below.",
-        "choices": []
-      }
-    ]
-  },
-  {
-    "id": "recovery",
-    "title": "Account recovery impersonation",
-    "difficulty": "Intermediate",
-    "mode": "chat",
-    "caller": "Recovery team",
-    "lesson": "accounts",
-    "advice": "Use the provider’s official recovery process and keep recovery credentials private.",
-    "nodes": [
-      {
-        "id": "start",
-        "line": "A stranger says they can restore your account if you provide a recovery credential.",
-        "choices": [
-          {
-            "label": "Verify independently",
-            "next": "safe",
-            "feedback": "Use the provider’s official recovery process and keep recovery credentials private.",
-            "safe": true
-          },
-          {
-            "label": "Ask them to explain",
-            "next": "pressure",
-            "feedback": "An explanation from the same sender does not independently verify their identity.",
-            "safe": false
-          }
-        ]
-      },
-      {
-        "id": "pressure",
-        "line": "They insist the official recovery tool cannot help you.",
-        "choices": [
-          {
-            "label": "End contact and verify",
-            "next": "safe",
-            "feedback": "Use the provider’s official recovery process and keep recovery credentials private.",
-            "safe": true
-          },
-          {
-            "label": "Continue on their terms",
-            "next": "risk",
-            "feedback": "Continuing under pressure can expose your money, account or device.",
-            "safe": false
-          }
-        ]
-      },
-      {
-        "id": "safe",
-        "line": "You ended the interaction and chose a trusted channel.",
-        "choices": []
-      },
-      {
-        "id": "risk",
-        "line": "You continued without verifying the request. Pause and consider the protective step below.",
-        "choices": []
-      }
-    ]
-  },
-  {
-    "id": "family",
-    "title": "Family emergency impersonation",
-    "difficulty": "Advanced",
-    "mode": "call",
-    "caller": "Unknown number",
-    "lesson": "social",
-    "advice": "Call your relative on their known number or contact a trusted family member.",
-    "nodes": [
-      {
-        "id": "start",
-        "line": "A caller claims to be a relative in trouble and demands money immediately.",
-        "choices": [
-          {
-            "label": "Verify independently",
-            "next": "safe",
-            "feedback": "Call your relative on their known number or contact a trusted family member.",
-            "safe": true
-          },
-          {
-            "label": "Ask them to explain",
-            "next": "pressure",
-            "feedback": "An explanation from the same sender does not independently verify their identity.",
-            "safe": false
-          }
-        ]
-      },
-      {
-        "id": "pressure",
-        "line": "They ask you to keep it secret and refuse to answer a verification question.",
-        "choices": [
-          {
-            "label": "End contact and verify",
-            "next": "safe",
-            "feedback": "Call your relative on their known number or contact a trusted family member.",
-            "safe": true
-          },
-          {
-            "label": "Continue on their terms",
-            "next": "risk",
-            "feedback": "Continuing under pressure can expose your money, account or device.",
-            "safe": false
-          }
-        ]
-      },
-      {
-        "id": "safe",
-        "line": "You ended the interaction and chose a trusted channel.",
-        "choices": []
-      },
-      {
-        "id": "risk",
-        "line": "You continued without verifying the request. Pause and consider the protective step below.",
-        "choices": []
-      }
-    ]
-  }
+    {
+        "id":  "bank",
+        "title":  "Fake bank representative",
+        "difficulty":  "Introductory",
+        "mode":  "call",
+        "caller":  "Bank security",
+        "lesson":  "accounts",
+        "advice":  "Call the bank through its official app or the number on your card.",
+        "nodes":  [
+                      {
+                          "id":  "start",
+                          "line":  "This is the bank security desk. We need to discuss an urgent issue with your account.",
+                          "choices":  [
+                                          {
+                                              "label":  "Verify independently",
+                                              "next":  "safe",
+                                              "feedback":  "Call the bank through its official app or the number on your card.",
+                                              "safe":  true
+                                          },
+                                          {
+                                              "label":  "Ask them to explain",
+                                              "next":  "pressure",
+                                              "feedback":  "An explanation from the same sender does not independently verify their identity.",
+                                              "safe":  false
+                                          }
+                                      ]
+                      },
+                      {
+                          "id":  "pressure",
+                          "line":  "There is no time to call back. Stay on this line while we handle it.",
+                          "choices":  [
+                                          {
+                                              "label":  "End contact and verify",
+                                              "next":  "safe",
+                                              "feedback":  "Call the bank through its official app or the number on your card.",
+                                              "safe":  true
+                                          },
+                                          {
+                                              "label":  "Continue on their terms",
+                                              "next":  "risk",
+                                              "feedback":  "Continuing under pressure can expose your money, account or device.",
+                                              "safe":  false
+                                          }
+                                      ]
+                      },
+                      {
+                          "id":  "safe",
+                          "line":  "You ended the interaction and chose a trusted channel.",
+                          "choices":  [
+
+                                      ]
+                      },
+                      {
+                          "id":  "risk",
+                          "line":  "You continued without verifying the request. Pause and consider the protective step below.",
+                          "choices":  [
+
+                                      ]
+                      }
+                  ]
+    },
+    {
+        "id":  "otp",
+        "title":  "OTP theft",
+        "difficulty":  "Introductory",
+        "mode":  "chat",
+        "caller":  "Account help desk",
+        "lesson":  "passwords",
+        "advice":  "Keep the code private and check your sign-in activity through the official service.",
+        "nodes":  [
+                      {
+                          "id":  "start",
+                          "line":  "We noticed an unexpected sign-in. Please confirm with the code you just received.",
+                          "choices":  [
+                                          {
+                                              "label":  "Verify independently",
+                                              "next":  "safe",
+                                              "feedback":  "Keep the code private and check your sign-in activity through the official service.",
+                                              "safe":  true
+                                          },
+                                          {
+                                              "label":  "Ask them to explain",
+                                              "next":  "pressure",
+                                              "feedback":  "An explanation from the same sender does not independently verify their identity.",
+                                              "safe":  false
+                                          }
+                                      ]
+                      },
+                      {
+                          "id":  "pressure",
+                          "line":  "The code is about to expire. We need it before we can continue.",
+                          "choices":  [
+                                          {
+                                              "label":  "End contact and verify",
+                                              "next":  "safe",
+                                              "feedback":  "Keep the code private and check your sign-in activity through the official service.",
+                                              "safe":  true
+                                          },
+                                          {
+                                              "label":  "Continue on their terms",
+                                              "next":  "risk",
+                                              "feedback":  "Continuing under pressure can expose your money, account or device.",
+                                              "safe":  false
+                                          }
+                                      ]
+                      },
+                      {
+                          "id":  "safe",
+                          "line":  "You ended the interaction and chose a trusted channel.",
+                          "choices":  [
+
+                                      ]
+                      },
+                      {
+                          "id":  "risk",
+                          "line":  "You continued without verifying the request. Pause and consider the protective step below.",
+                          "choices":  [
+
+                                      ]
+                      }
+                  ]
+    },
+    {
+        "id":  "job",
+        "title":  "Fake job offer",
+        "difficulty":  "Introductory",
+        "mode":  "chat",
+        "caller":  "Recruitment desk",
+        "lesson":  "jobs",
+        "advice":  "Confirm the vacancy through the employer’s official careers page and avoid advance fees.",
+        "nodes":  [
+                      {
+                          "id":  "start",
+                          "line":  "We have selected you for a paid remote role. There is no interview, but there is an onboarding fee.",
+                          "choices":  [
+                                          {
+                                              "label":  "Verify independently",
+                                              "next":  "safe",
+                                              "feedback":  "Confirm the vacancy through the employer’s official careers page and avoid advance fees.",
+                                              "safe":  true
+                                          },
+                                          {
+                                              "label":  "Ask them to explain",
+                                              "next":  "pressure",
+                                              "feedback":  "An explanation from the same sender does not independently verify their identity.",
+                                              "safe":  false
+                                          }
+                                      ]
+                      },
+                      {
+                          "id":  "pressure",
+                          "line":  "The offer closes today. We cannot hold your place while you verify it.",
+                          "choices":  [
+                                          {
+                                              "label":  "End contact and verify",
+                                              "next":  "safe",
+                                              "feedback":  "Confirm the vacancy through the employer’s official careers page and avoid advance fees.",
+                                              "safe":  true
+                                          },
+                                          {
+                                              "label":  "Continue on their terms",
+                                              "next":  "risk",
+                                              "feedback":  "Continuing under pressure can expose your money, account or device.",
+                                              "safe":  false
+                                          }
+                                      ]
+                      },
+                      {
+                          "id":  "safe",
+                          "line":  "You ended the interaction and chose a trusted channel.",
+                          "choices":  [
+
+                                      ]
+                      },
+                      {
+                          "id":  "risk",
+                          "line":  "You continued without verifying the request. Pause and consider the protective step below.",
+                          "choices":  [
+
+                                      ]
+                      }
+                  ]
+    },
+    {
+        "id":  "delivery",
+        "title":  "Delivery phishing",
+        "difficulty":  "Introductory",
+        "mode":  "chat",
+        "caller":  "Parcel desk",
+        "lesson":  "phishing",
+        "advice":  "Use order details you already have to check the delivery independently.",
+        "nodes":  [
+                      {
+                          "id":  "start",
+                          "line":  "Your parcel is on hold. A small redelivery fee is due.",
+                          "choices":  [
+                                          {
+                                              "label":  "Verify independently",
+                                              "next":  "safe",
+                                              "feedback":  "Use order details you already have to check the delivery independently.",
+                                              "safe":  true
+                                          },
+                                          {
+                                              "label":  "Ask them to explain",
+                                              "next":  "pressure",
+                                              "feedback":  "An explanation from the same sender does not independently verify their identity.",
+                                              "safe":  false
+                                          }
+                                      ]
+                      },
+                      {
+                          "id":  "pressure",
+                          "line":  "We cannot provide an order reference. Please follow the instructions in this message.",
+                          "choices":  [
+                                          {
+                                              "label":  "End contact and verify",
+                                              "next":  "safe",
+                                              "feedback":  "Use order details you already have to check the delivery independently.",
+                                              "safe":  true
+                                          },
+                                          {
+                                              "label":  "Continue on their terms",
+                                              "next":  "risk",
+                                              "feedback":  "Continuing under pressure can expose your money, account or device.",
+                                              "safe":  false
+                                          }
+                                      ]
+                      },
+                      {
+                          "id":  "safe",
+                          "line":  "You ended the interaction and chose a trusted channel.",
+                          "choices":  [
+
+                                      ]
+                      },
+                      {
+                          "id":  "risk",
+                          "line":  "You continued without verifying the request. Pause and consider the protective step below.",
+                          "choices":  [
+
+                                      ]
+                      }
+                  ]
+    },
+    {
+        "id":  "qr",
+        "title":  "QR payment fraud",
+        "difficulty":  "Intermediate",
+        "mode":  "chat",
+        "caller":  "Marketplace buyer",
+        "lesson":  "qr",
+        "advice":  "Check whether your app is sending or receiving money before approving anything.",
+        "nodes":  [
+                      {
+                          "id":  "start",
+                          "line":  "I am ready to pay. Scan the code I sent so you can receive the money.",
+                          "choices":  [
+                                          {
+                                              "label":  "Verify independently",
+                                              "next":  "safe",
+                                              "feedback":  "Check whether your app is sending or receiving money before approving anything.",
+                                              "safe":  true
+                                          },
+                                          {
+                                              "label":  "Ask them to explain",
+                                              "next":  "pressure",
+                                              "feedback":  "An explanation from the same sender does not independently verify their identity.",
+                                              "safe":  false
+                                          }
+                                      ]
+                      },
+                      {
+                          "id":  "pressure",
+                          "line":  "If the app says you are sending money, ignore that wording and continue.",
+                          "choices":  [
+                                          {
+                                              "label":  "End contact and verify",
+                                              "next":  "safe",
+                                              "feedback":  "Check whether your app is sending or receiving money before approving anything.",
+                                              "safe":  true
+                                          },
+                                          {
+                                              "label":  "Continue on their terms",
+                                              "next":  "risk",
+                                              "feedback":  "Continuing under pressure can expose your money, account or device.",
+                                              "safe":  false
+                                          }
+                                      ]
+                      },
+                      {
+                          "id":  "safe",
+                          "line":  "You ended the interaction and chose a trusted channel.",
+                          "choices":  [
+
+                                      ]
+                      },
+                      {
+                          "id":  "risk",
+                          "line":  "You continued without verifying the request. Pause and consider the protective step below.",
+                          "choices":  [
+
+                                      ]
+                      }
+                  ]
+    },
+    {
+        "id":  "arrest",
+        "title":  "Digital arrest impersonation",
+        "difficulty":  "Advanced",
+        "mode":  "call",
+        "caller":  "Investigation desk",
+        "lesson":  "social",
+        "advice":  "End the call and verify the claim through official channels. Tell a trusted person.",
+        "nodes":  [
+                      {
+                          "id":  "start",
+                          "line":  "This is the investigation desk. Stay on the line while we review an allegation.",
+                          "choices":  [
+                                          {
+                                              "label":  "Verify independently",
+                                              "next":  "safe",
+                                              "feedback":  "End the call and verify the claim through official channels. Tell a trusted person.",
+                                              "safe":  true
+                                          },
+                                          {
+                                              "label":  "Ask them to explain",
+                                              "next":  "pressure",
+                                              "feedback":  "An explanation from the same sender does not independently verify their identity.",
+                                              "safe":  false
+                                          }
+                                      ]
+                      },
+                      {
+                          "id":  "pressure",
+                          "line":  "This is confidential. You cannot call another office or discuss it with anyone.",
+                          "choices":  [
+                                          {
+                                              "label":  "End contact and verify",
+                                              "next":  "safe",
+                                              "feedback":  "End the call and verify the claim through official channels. Tell a trusted person.",
+                                              "safe":  true
+                                          },
+                                          {
+                                              "label":  "Continue on their terms",
+                                              "next":  "risk",
+                                              "feedback":  "Continuing under pressure can expose your money, account or device.",
+                                              "safe":  false
+                                          }
+                                      ]
+                      },
+                      {
+                          "id":  "safe",
+                          "line":  "You ended the interaction and chose a trusted channel.",
+                          "choices":  [
+
+                                      ]
+                      },
+                      {
+                          "id":  "risk",
+                          "line":  "You continued without verifying the request. Pause and consider the protective step below.",
+                          "choices":  [
+
+                                      ]
+                      }
+                  ]
+    },
+    {
+        "id":  "support",
+        "title":  "Fake technical support",
+        "difficulty":  "Intermediate",
+        "mode":  "call",
+        "caller":  "Technical support",
+        "lesson":  "accounts",
+        "advice":  "Refuse remote access and contact support using a number you find independently.",
+        "nodes":  [
+                      {
+                          "id":  "start",
+                          "line":  "This is technical support. We believe your computer is infected and need remote access.",
+                          "choices":  [
+                                          {
+                                              "label":  "Verify independently",
+                                              "next":  "safe",
+                                              "feedback":  "Refuse remote access and contact support using a number you find independently.",
+                                              "safe":  true
+                                          },
+                                          {
+                                              "label":  "Ask them to explain",
+                                              "next":  "pressure",
+                                              "feedback":  "An explanation from the same sender does not independently verify their identity.",
+                                              "safe":  false
+                                          }
+                                      ]
+                      },
+                      {
+                          "id":  "pressure",
+                          "line":  "Only our technician can fix it. Let us take over the screen now.",
+                          "choices":  [
+                                          {
+                                              "label":  "End contact and verify",
+                                              "next":  "safe",
+                                              "feedback":  "Refuse remote access and contact support using a number you find independently.",
+                                              "safe":  true
+                                          },
+                                          {
+                                              "label":  "Continue on their terms",
+                                              "next":  "risk",
+                                              "feedback":  "Continuing under pressure can expose your money, account or device.",
+                                              "safe":  false
+                                          }
+                                      ]
+                      },
+                      {
+                          "id":  "safe",
+                          "line":  "You ended the interaction and chose a trusted channel.",
+                          "choices":  [
+
+                                      ]
+                      },
+                      {
+                          "id":  "risk",
+                          "line":  "You continued without verifying the request. Pause and consider the protective step below.",
+                          "choices":  [
+
+                                      ]
+                      }
+                  ]
+    },
+    {
+        "id":  "investment",
+        "title":  "Investment fraud",
+        "difficulty":  "Advanced",
+        "mode":  "chat",
+        "caller":  "Investment adviser",
+        "lesson":  "finance",
+        "advice":  "Verify the adviser independently and be wary of guaranteed returns.",
+        "nodes":  [
+                      {
+                          "id":  "start",
+                          "line":  "We can offer a guaranteed return, but you have to decide today.",
+                          "choices":  [
+                                          {
+                                              "label":  "Verify independently",
+                                              "next":  "safe",
+                                              "feedback":  "Verify the adviser independently and be wary of guaranteed returns.",
+                                              "safe":  true
+                                          },
+                                          {
+                                              "label":  "Ask them to explain",
+                                              "next":  "pressure",
+                                              "feedback":  "An explanation from the same sender does not independently verify their identity.",
+                                              "safe":  false
+                                          }
+                                      ]
+                      },
+                      {
+                          "id":  "pressure",
+                          "line":  "Do not ask another adviser. They will only slow you down.",
+                          "choices":  [
+                                          {
+                                              "label":  "End contact and verify",
+                                              "next":  "safe",
+                                              "feedback":  "Verify the adviser independently and be wary of guaranteed returns.",
+                                              "safe":  true
+                                          },
+                                          {
+                                              "label":  "Continue on their terms",
+                                              "next":  "risk",
+                                              "feedback":  "Continuing under pressure can expose your money, account or device.",
+                                              "safe":  false
+                                          }
+                                      ]
+                      },
+                      {
+                          "id":  "safe",
+                          "line":  "You ended the interaction and chose a trusted channel.",
+                          "choices":  [
+
+                                      ]
+                      },
+                      {
+                          "id":  "risk",
+                          "line":  "You continued without verifying the request. Pause and consider the protective step below.",
+                          "choices":  [
+
+                                      ]
+                      }
+                  ]
+    },
+    {
+        "id":  "recovery",
+        "title":  "Account recovery impersonation",
+        "difficulty":  "Intermediate",
+        "mode":  "chat",
+        "caller":  "Recovery team",
+        "lesson":  "accounts",
+        "advice":  "Use the provider’s official recovery process and keep recovery credentials private.",
+        "nodes":  [
+                      {
+                          "id":  "start",
+                          "line":  "I can recover your account. I need a recovery credential to begin.",
+                          "choices":  [
+                                          {
+                                              "label":  "Verify independently",
+                                              "next":  "safe",
+                                              "feedback":  "Use the provider’s official recovery process and keep recovery credentials private.",
+                                              "safe":  true
+                                          },
+                                          {
+                                              "label":  "Ask them to explain",
+                                              "next":  "pressure",
+                                              "feedback":  "An explanation from the same sender does not independently verify their identity.",
+                                              "safe":  false
+                                          }
+                                      ]
+                      },
+                      {
+                          "id":  "pressure",
+                          "line":  "The official recovery tool will not work. You need to continue with me.",
+                          "choices":  [
+                                          {
+                                              "label":  "End contact and verify",
+                                              "next":  "safe",
+                                              "feedback":  "Use the provider’s official recovery process and keep recovery credentials private.",
+                                              "safe":  true
+                                          },
+                                          {
+                                              "label":  "Continue on their terms",
+                                              "next":  "risk",
+                                              "feedback":  "Continuing under pressure can expose your money, account or device.",
+                                              "safe":  false
+                                          }
+                                      ]
+                      },
+                      {
+                          "id":  "safe",
+                          "line":  "You ended the interaction and chose a trusted channel.",
+                          "choices":  [
+
+                                      ]
+                      },
+                      {
+                          "id":  "risk",
+                          "line":  "You continued without verifying the request. Pause and consider the protective step below.",
+                          "choices":  [
+
+                                      ]
+                      }
+                  ]
+    },
+    {
+        "id":  "family",
+        "title":  "Family emergency impersonation",
+        "difficulty":  "Advanced",
+        "mode":  "call",
+        "caller":  "Unknown number",
+        "lesson":  "social",
+        "advice":  "Call your relative on their known number or contact a trusted family member.",
+        "nodes":  [
+                      {
+                          "id":  "start",
+                          "line":  "Hi, it is me. I am in trouble and need money right now.",
+                          "choices":  [
+                                          {
+                                              "label":  "Verify independently",
+                                              "next":  "safe",
+                                              "feedback":  "Call your relative on their known number or contact a trusted family member.",
+                                              "safe":  true
+                                          },
+                                          {
+                                              "label":  "Ask them to explain",
+                                              "next":  "pressure",
+                                              "feedback":  "An explanation from the same sender does not independently verify their identity.",
+                                              "safe":  false
+                                          }
+                                      ]
+                      },
+                      {
+                          "id":  "pressure",
+                          "line":  "Please do not call anyone else. I cannot answer questions right now.",
+                          "choices":  [
+                                          {
+                                              "label":  "End contact and verify",
+                                              "next":  "safe",
+                                              "feedback":  "Call your relative on their known number or contact a trusted family member.",
+                                              "safe":  true
+                                          },
+                                          {
+                                              "label":  "Continue on their terms",
+                                              "next":  "risk",
+                                              "feedback":  "Continuing under pressure can expose your money, account or device.",
+                                              "safe":  false
+                                          }
+                                      ]
+                      },
+                      {
+                          "id":  "safe",
+                          "line":  "You ended the interaction and chose a trusted channel.",
+                          "choices":  [
+
+                                      ]
+                      },
+                      {
+                          "id":  "risk",
+                          "line":  "You continued without verifying the request. Pause and consider the protective step below.",
+                          "choices":  [
+
+                                      ]
+                      }
+                  ]
+    }
 ]

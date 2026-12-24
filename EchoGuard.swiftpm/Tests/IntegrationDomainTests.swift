@@ -60,4 +60,19 @@ final class IntegrationDomainTests: XCTestCase {
         XCTAssertEqual(LearningProgress.level(for: 319), 3)
         XCTAssertEqual(LearningProgress.level(for: 320), 4)
     }
+
+    @MainActor
+    func testProgressPersistsAndOnlyAwardsOnce() throws {
+        let directory = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let file = directory.appending(path: "learning.json")
+        let store = LocalData(url: file)
+        store.record(id: "lesson.fixture", title: "Fixture", xp: 15, score: 1)
+        store.record(id: "lesson.fixture", title: "Fixture replay", xp: 15, score: 0)
+        let restored = LocalData(url: file)
+        XCTAssertEqual(restored.xp, 15)
+        XCTAssertEqual(restored.records.map(\.score), [1])
+        restored.reset()
+        XCTAssertTrue(LocalData(url: file).records.isEmpty)
+    }
 }

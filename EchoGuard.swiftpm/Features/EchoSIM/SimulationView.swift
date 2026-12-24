@@ -168,6 +168,7 @@ private struct TrainingSession: View {
     }
 
     private func accept() {
+        app.selectionFeedback()
         audio.endRing()
         active = true
         started = .now
@@ -176,6 +177,7 @@ private struct TrainingSession: View {
 
     private func choose(_ index: Int) {
         guard var updated = run, let decision = updated.choose(index) else { return }
+        app.selectionFeedback()
         run = updated
         audio.stop()
         speak(decision.feedback, assistant: true)
