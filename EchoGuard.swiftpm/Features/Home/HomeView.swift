@@ -26,9 +26,9 @@ struct HomeView: View {
             }
 
             NavigationLink {
-                ModuleIntroduction(module: .aid)
+                EchoAidView()
             } label: {
-                Label("About incident assistance", systemImage: "cross.case")
+                Label("Incident assistance", systemImage: "cross.case")
             }
             .buttonStyle(CyberButtonStyle(primary: false))
 
@@ -40,6 +40,8 @@ struct HomeView: View {
                             EchoScanView()
                         } else if module == .simulation {
                             SimulationView()
+                        } else if module == .aid {
+                            EchoAidView()
                         } else {
                             ModuleIntroduction(module: module)
                         }

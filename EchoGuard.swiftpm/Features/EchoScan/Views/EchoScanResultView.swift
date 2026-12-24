@@ -154,11 +154,23 @@ private struct EchoScanGuidance: View {
                     VStack(alignment: .leading, spacing: 8) {
                         SectionHeader(title: action.rawValue)
                         Text(action.advice)
+                        NavigationLink("Open response checklist") {
+                            IncidentGuideView(guide: guide(for: action))
+                        }
                     }
                 }
             }
         }
         .navigationTitle("EchoAid")
         .navigationBarTitleDisplayMode(.inline)
+    }
+
+    private func guide(for action: ProtectiveAction) -> IncidentGuide {
+        switch action {
+        case .verify, .link: .phishing
+        case .credentials: .account
+        case .payment: .finance
+        case .remote: .remote
+        }
     }
 }
