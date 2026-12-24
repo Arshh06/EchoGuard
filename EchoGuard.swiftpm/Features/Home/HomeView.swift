@@ -38,6 +38,8 @@ struct HomeView: View {
                     NavigationLink {
                         if module == .scan {
                             EchoScanView()
+                        } else if module == .simulation {
+                            SimulationView()
                         } else {
                             ModuleIntroduction(module: module)
                         }
