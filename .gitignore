@@ -1,0 +1,27 @@
+.DS_Store
+Thumbs.db
+Desktop.ini
+.build/
+.swiftpm/
+.swiftpm-cache/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.moved-aside
+*.ipa
+*.xcarchive/
+*.dSYM/
+*.dSYM.zip
+*.xcresult/
+
+# Local secrets and signing exports
+.env
+.env.*
+!.env.example
+*.p12
+*.pfx
+*.p8
+*.pem
+*.key
+*.mobileprovision
+*.provisionprofile
