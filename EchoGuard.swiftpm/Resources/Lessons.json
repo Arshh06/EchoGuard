@@ -1,0 +1,142 @@
+[
+  {
+    "id": "phishing",
+    "title": "Phishing",
+    "objective": "Verify the context of an unexpected message.",
+    "body": "A realistic logo can appear in a message sent by an unrelated party.",
+    "advice": "Open the organisation’s official app and check for the notice independently.",
+    "prompt": "A message claims your service is locked and includes a link.",
+    "choices": [
+      "Open the official app",
+      "Use the message link"
+    ],
+    "answer": 0,
+    "explanation": "The official app provides an independent route to the account."
+  },
+  {
+    "id": "social",
+    "title": "Social engineering",
+    "objective": "Recognise pressure and requests for secrecy.",
+    "body": "Urgency, fear and trust can be used to steer your choices before you verify a claim.",
+    "advice": "Pause, speak to a trusted person and verify through a channel you already know.",
+    "prompt": "A caller demands immediate action and tells you to keep it secret.",
+    "choices": [
+      "Keep the conversation secret",
+      "Pause and check independently"
+    ],
+    "answer": 1,
+    "explanation": "An independent second opinion removes the caller’s control over the conversation."
+  },
+  {
+    "id": "passwords",
+    "title": "Passwords and verification codes",
+    "objective": "Keep sign-in and recovery secrets private.",
+    "body": "A one-time code can authorise a sign-in, payment or change to your account.",
+    "advice": "Use codes only in a flow you started and check what action the code authorises.",
+    "prompt": "A support message asks for a code you did not request.",
+    "choices": [
+      "Keep the code private",
+      "Send the code because it expires"
+    ],
+    "answer": 0,
+    "explanation": "A short expiry does not prevent someone using the code immediately."
+  },
+  {
+    "id": "finance",
+    "title": "Financial fraud",
+    "objective": "Spot unusual payment requests and respond quickly.",
+    "body": "Unexpected transfers, advance fees and unusual payment methods deserve scrutiny.",
+    "advice": "If you already paid, contact your payment provider promptly through a trusted channel.",
+    "prompt": "Someone you just met requests a fee through gift cards.",
+    "choices": [
+      "Buy the cards to secure the offer",
+      "Stop and verify independently"
+    ],
+    "answer": 1,
+    "explanation": "Gift card payments are hard to recover once their redemption details are shared."
+  },
+  {
+    "id": "qr",
+    "title": "QR code safety",
+    "objective": "Review a code’s destination and transaction direction.",
+    "body": "A QR code can encode a payment request, a web address, or plain text.",
+    "advice": "Check the destination and read the action shown by the payment app before confirming.",
+    "prompt": "A buyer says a code will pay you, but your app shows a debit.",
+    "choices": [
+      "Cancel the debit",
+      "Confirm to receive the payment"
+    ],
+    "answer": 0,
+    "explanation": "The payment app is showing an outgoing transaction."
+  },
+  {
+    "id": "urls",
+    "title": "URL literacy",
+    "objective": "Distinguish hostnames from paths and lookalike text.",
+    "body": "A brand mentioned in a URL does not establish who runs the destination. HTTPS protects transport to the host you reach.",
+    "advice": "Check the hostname against an independently verified address.",
+    "prompt": "A link contains a familiar company name and uses HTTPS.",
+    "choices": [
+      "Trust it because it uses HTTPS",
+      "Verify the actual hostname"
+    ],
+    "answer": 1,
+    "explanation": "Encryption does not identify whether the destination belongs to the company you expect."
+  },
+  {
+    "id": "jobs",
+    "title": "Fake job offers",
+    "objective": "Verify recruiters and vacancy details.",
+    "body": "A job offer that skips ordinary hiring steps and asks for money merits independent verification.",
+    "advice": "Check the employer’s official careers channel and avoid paying a recruiter upfront.",
+    "prompt": "A recruiter says the job is yours if you pay a registration fee today.",
+    "choices": [
+      "Check the employer directly",
+      "Pay before the offer expires"
+    ],
+    "answer": 0,
+    "explanation": "Verify the vacancy through a source that the recruiter does not control."
+  },
+  {
+    "id": "identity",
+    "title": "Identity protection",
+    "objective": "Limit sensitive information you provide.",
+    "body": "Identity information can be reused when companies or people verify an account.",
+    "advice": "Share documents only in an official process and ask which fields are required.",
+    "prompt": "An unsolicited chat asks you to send a full identity document.",
+    "choices": [
+      "Send the document in the chat",
+      "Verify the request independently"
+    ],
+    "answer": 1,
+    "explanation": "Verify the recipient and purpose before providing sensitive identifying information."
+  },
+  {
+    "id": "accounts",
+    "title": "Account security",
+    "objective": "Contain and recover from unauthorised account activity.",
+    "body": "A password change helps, but an existing sign-in or changed recovery address may still matter.",
+    "advice": "Review active sessions and recovery settings, then enable extra sign-in protection.",
+    "prompt": "You find a session you do not recognise.",
+    "choices": [
+      "End unfamiliar sessions and review recovery settings",
+      "Leave sessions active after changing the password"
+    ],
+    "answer": 0,
+    "explanation": "Look for existing access and recovery details that could renew it."
+  },
+  {
+    "id": "reporting",
+    "title": "Cybercrime reporting",
+    "objective": "Preserve relevant evidence and find official reporting routes.",
+    "body": "Useful evidence includes dates, transaction references and relevant messages.",
+    "advice": "Use an official portal or contact channel. If money was taken, contact your provider promptly.",
+    "prompt": "A stranger says you must pay them to file your official report.",
+    "choices": [
+      "Pay the stranger first",
+      "Use the official reporting channel"
+    ],
+    "answer": 1,
+    "explanation": "Keep control of your information and verify where the report is submitted."
+  }
+]

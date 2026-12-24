@@ -96,7 +96,7 @@ private struct TrainingSession: View {
                 if let run, run.completed {
                     Text("Protective decisions: \(run.safeChoices). XP is awarded once per scenario.")
                 }
-                NavigationLink("Explore related lessons") { LearnView() }
+                NavigationLink("Practise this skill in Learn") { LessonDestination(id: scenario.lesson) }
                 Button("Replay", action: prepare).buttonStyle(CyberButtonStyle())
             } else if active, let run {
                 if scenario.mode == "call", let started {
