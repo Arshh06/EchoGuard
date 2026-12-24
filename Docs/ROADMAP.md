@@ -4,7 +4,7 @@
 | --- | --- | --- |
 | 0 | Foundation and documentation | Source complete |
 | 1 | Design system, onboarding and app shell | Pre-Mac audit complete, pending Apple validation |
-| 2 | EchoScan input, OCR, document extraction and offline assessment | Awaiting authorization |
+| 2 | EchoScan input, OCR, document extraction and offline assessment | Implemented in source, pending Apple validation |
 | 3 | EchoSIM scenarios, training interfaces and local voice | Pending |
 | 4 | EchoAid guides, official resources and private notes | Pending |
 | 5 | EchoAR URL assessment, QR import and camera | Pending |
@@ -13,6 +13,4 @@
 | 8 | Mac, simulator and physical-device validation | Pending |
 | 9 | Verify 2027 rules and prepare submission | Pending |
 
-## Phase 2 proposal
-
-Build and test the deterministic detection engine against synthetic fixtures. Then add explicit paste and typed input, bounded photo and file imports, cancellable OCR and document extraction, and a review step before analysis. Present observed risk, evidence and next steps. Keep scan text in memory and add a clear action. Define an optional local classifier interface and evaluate model availability separately.
+Phase 2 ends with [EchoScan](ECHOSCAN.md) and the shared square-grid background. The engine tests and import walkthrough are listed in [build validation](BUILD_VALIDATION.md). Phase 3 awaits authorization.

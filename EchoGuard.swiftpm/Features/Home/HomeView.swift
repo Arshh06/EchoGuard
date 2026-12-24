@@ -36,7 +36,11 @@ struct HomeView: View {
             LazyVGrid(columns: columns, spacing: 12) {
                 ForEach(GuardModule.allCases) { module in
                     NavigationLink {
-                        ModuleIntroduction(module: module)
+                        if module == .scan {
+                            EchoScanView()
+                        } else {
+                            ModuleIntroduction(module: module)
+                        }
                     } label: {
                         ModuleCard(module: module)
                     }

@@ -49,7 +49,7 @@ struct ModuleIntroduction: View {
     let module: GuardModule
 
     var body: some View {
-        CyberPage {
+        CyberPage(illumination: module.accent) {
             GlassSurface(accent: module.accent) {
                 VStack(alignment: .leading, spacing: 14) {
                     Image(systemName: module.symbol)

@@ -1,11 +1,28 @@
 import SwiftUI
 
 struct CyberBackground: View {
+    var illumination = CyberTheme.scan
+
     var body: some View {
         CyberTheme.background
             .overlay {
-                RadialGradient(colors: [CyberTheme.scan.opacity(0.11), .clear],
+                RadialGradient(colors: [illumination.opacity(0.13), .clear],
                                center: .topTrailing, startRadius: 0, endRadius: 425)
+            }
+            .overlay {
+                Canvas { context, size in
+                    let cell: CGFloat = 28
+                    var grid = Path()
+                    for x in stride(from: cell / 2, to: size.width, by: cell) {
+                        grid.move(to: CGPoint(x: x, y: 0))
+                        grid.addLine(to: CGPoint(x: x, y: size.height))
+                    }
+                    for y in stride(from: cell / 2, to: size.height, by: cell) {
+                        grid.move(to: CGPoint(x: 0, y: y))
+                        grid.addLine(to: CGPoint(x: size.width, y: y))
+                    }
+                    context.stroke(grid, with: .color(CyberTheme.scan.opacity(0.085)), lineWidth: 0.5)
+                }
             }
             .ignoresSafeArea()
             .allowsHitTesting(false)
@@ -14,6 +31,7 @@ struct CyberBackground: View {
 }
 
 struct CyberPage<Content: View>: View {
+    var illumination = CyberTheme.scan
     @ViewBuilder var content: Content
 
     var body: some View {
@@ -25,7 +43,7 @@ struct CyberPage<Content: View>: View {
             .padding(20)
             .frame(maxWidth: .infinity)
         }
-        .background { CyberBackground() }
+        .background { CyberBackground(illumination: illumination) }
         .foregroundStyle(CyberTheme.primary)
     }
 }
@@ -81,7 +99,12 @@ struct EmptyStateView: View {
 }
 
 struct CyberButtonStyle: ButtonStyle {
-    var primary = true
+    @Environment(\.isEnabled) private var isEnabled
+    let primary: Bool
+
+    init(primary: Bool = true) {
+        self.primary = primary
+    }
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
@@ -94,6 +117,6 @@ struct CyberButtonStyle: ButtonStyle {
             .foregroundStyle(primary ? CyberTheme.background : CyberTheme.primary)
             .background(primary ? CyberTheme.scan : CyberTheme.elevated,
                         in: RoundedRectangle(cornerRadius: 14))
-            .opacity(configuration.isPressed ? 0.76 : 1)
+            .opacity(isEnabled ? (configuration.isPressed ? 0.76 : 1) : 0.48)
     }
 }
