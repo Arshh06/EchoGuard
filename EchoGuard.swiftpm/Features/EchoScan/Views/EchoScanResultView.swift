@@ -3,6 +3,7 @@ import SwiftUI
 struct EchoScanResultView: View {
     let report: ScamReport
     let clearScan: () -> Void
+    @State private var clearPrompt = false
 
     var body: some View {
         CyberPage {
@@ -69,11 +70,14 @@ struct EchoScanResultView: View {
             }
             .buttonStyle(CyberButtonStyle())
 
-            Button("Clear scan and return", role: .destructive, action: clearScan)
+            Button("Clear scan and return", role: .destructive) { clearPrompt = true }
                 .buttonStyle(CyberButtonStyle(primary: false))
         }
         .navigationTitle("Scan results")
         .navigationBarTitleDisplayMode(.inline)
+        .confirmationDialog("Clear this scan and its results?", isPresented: $clearPrompt) {
+            Button("Clear scan", role: .destructive, action: clearScan)
+        }
     }
 
     private var riskAccent: Color {

@@ -129,7 +129,8 @@ final class QRCameraDriver: NSObject, AVCaptureMetadataOutputObjectsDelegate, @u
     }
 
     private func setTorch(_ enabled: Bool) {
-        guard let device, device.hasTorch, (try? device.lockForConfiguration()) != nil else { return }
+        guard let device, device.hasTorch else { return }
+        do { try device.lockForConfiguration() } catch { return }
         defer { device.unlockForConfiguration() }
         if enabled { try? device.setTorchModeOn(level: 0.5) } else { device.torchMode = .off }
     }

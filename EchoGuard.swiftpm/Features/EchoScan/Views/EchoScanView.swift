@@ -7,6 +7,7 @@ struct EchoScanView: View {
     @StateObject private var model = EchoScanModel()
     @State private var filePickerPresented = false
     @State private var photo: PhotosPickerItem?
+    @State private var clearPrompt = false
     @FocusState private var editorFocused: Bool
     @AccessibilityFocusState private var errorFocused: Bool
 
@@ -42,7 +43,7 @@ struct EchoScanView: View {
             .buttonStyle(CyberButtonStyle())
             .disabled(!model.canAnalyze)
             if !model.text.isEmpty {
-                Button("Clear input", role: .destructive, action: model.clear)
+                Button("Clear input", role: .destructive) { clearPrompt = true }
                     .buttonStyle(CyberButtonStyle(primary: false))
             }
             Label("EchoGuard processes input on this device and keeps no scan history.", systemImage: "lock")
@@ -72,6 +73,9 @@ struct EchoScanView: View {
             }
         }
         .onDisappear(perform: model.cancel)
+        .confirmationDialog("Clear this scan input?", isPresented: $clearPrompt) {
+            Button("Clear input", role: .destructive, action: model.clear)
+        }
     }
 
     private var importControls: some View {

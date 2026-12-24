@@ -96,6 +96,14 @@ private struct TrainingSession: View {
                 if let run, run.completed {
                     Text("Protective decisions: \(run.safeChoices). XP is awarded once per scenario.")
                 }
+                if let error = data.error { Text(error) }
+                if let run, active {
+                    DisclosureGroup("Review transcript") {
+                        ForEach(run.transcript.indices, id: \.self) { index in
+                            Text(run.transcript[index]).padding(.vertical, 4)
+                        }
+                    }
+                }
                 NavigationLink("Practise this skill in Learn") { LessonDestination(id: scenario.lesson) }
                 Button("Replay", action: prepare).buttonStyle(CyberButtonStyle())
             } else if active, let run {
@@ -187,6 +195,5 @@ private struct TrainingSession: View {
     private func stop() {
         audio.stop()
         ended = true
-        active = false
     }
 }
