@@ -2,6 +2,7 @@ import SwiftUI
 
 struct HomeView: View {
     @EnvironmentObject private var state: AppState
+    @EnvironmentObject private var data: LocalData
     @Environment(\.dynamicTypeSize) private var typeSize
 
     private var columns: [GridItem] {
@@ -59,6 +60,10 @@ struct HomeView: View {
                 Label("Explore learning topics", systemImage: "book")
             }
             .buttonStyle(CyberButtonStyle())
+            if let latest = data.records.last {
+                LearningSummary()
+                Text("Most recent: \(latest.title)").font(CyberType.secondary)
+            }
         }
         .navigationTitle("EchoGuard")
         .navigationBarTitleDisplayMode(.inline)

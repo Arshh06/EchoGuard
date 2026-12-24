@@ -19,10 +19,11 @@ struct SettingsView: View {
 
             Section("EchoGuard") {
                 Button("Replay onboarding", action: state.replayOnboarding)
+                NavigationLink("Audio and local data") { DataAndVoiceSettings() }
                 NavigationLink("Privacy and local data") {
                     infoPage(title: "Privacy and local data", contents: [
                         "EchoGuard requires no account and uses no tracking.",
-                        "Your onboarding status and interaction preferences stay on this device."
+                        "Scan inputs are held in memory. Progress, preferences and incident records are stored locally. Incident notes are protected and excluded from backup."
                     ])
                 }
                 NavigationLink("About EchoGuard") {
