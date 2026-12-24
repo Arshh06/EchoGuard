@@ -43,7 +43,7 @@ struct HomeView: View {
                         } else if module == .aid {
                             EchoAidView()
                         } else {
-                            ModuleIntroduction(module: module)
+                            EchoARView()
                         }
                     } label: {
                         ModuleCard(module: module)
