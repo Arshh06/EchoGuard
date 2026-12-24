@@ -76,6 +76,10 @@ foreach ($row in $test) {
     }
 }
 
+$precision = $null
+if (($matrix.truePositive + $matrix.falsePositive) -gt 0) {
+    $precision = $matrix.truePositive / ($matrix.truePositive + $matrix.falsePositive)
+}
 $metrics = [ordered]@{
     datasetSHA256 = (Get-FileHash -LiteralPath $Dataset -Algorithm SHA256).Hash
     provenance = $metadata
@@ -83,9 +87,7 @@ $metrics = [ordered]@{
     holdoutCount = $test.Count
     confusionMatrix = $matrix
     accuracy = ($matrix.truePositive + $matrix.trueNegative) / $test.Count
-    precision = if ($matrix.truePositive + $matrix.falsePositive -gt 0) {
-        $matrix.truePositive / ($matrix.truePositive + $matrix.falsePositive)
-    }
+    precision = $precision
     recall = $matrix.truePositive / ($matrix.truePositive + $matrix.falseNegative)
 }
 New-Item -ItemType Directory -Force -Path $OutputDirectory | Out-Null
